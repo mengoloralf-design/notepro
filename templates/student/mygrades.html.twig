@@ -21,6 +21,7 @@
             <td>{{ gr.evaluation.bareme }}</td>
         </tr>
         {% endfor %}
+        <p><strong>Moyenne générale :</strong> {{ app.user.average is not null ? app.user.average ~ ' / 20' : 'Aucune note' }}</p>
         </tbody>
     </table>
 

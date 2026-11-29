@@ -112,4 +112,22 @@ class StudentController extends AbstractController
 
         ]);
     }
+
+    #[Route('/mes-profs', name: 'app_student_teachers')]
+    public function mesProfs(): Response
+    {
+        $student = $this->getUser();
+
+        if (!$student instanceof \App\Entity\Student) {
+            throw $this->createAccessDeniedException('Accès réservé aux étudiants.');
+        }
+
+        $classLevel = $student->getClassLevel();
+        $professors = $classLevel ? $classLevel->getProfessors() : [];
+
+        return $this->render('student/mes_profs.html.twig', [
+            'classLevel' => $classLevel,
+            'professors' => $professors,
+        ]);
+    }
 }

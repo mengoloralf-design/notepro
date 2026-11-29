@@ -40,14 +40,14 @@ class Evaluation
     #[ORM\OneToMany(mappedBy: 'evaluation', targetEntity: Grade::class, orphanRemoval: true)]
     private Collection $grades;
 
-    #[ORM\Column(length: 255)]
-    private ?string $DS = null;
+    #[ORM\Column]
+    private ?bool $DS = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $TP = null;
+    #[ORM\Column]
+    private ?bool $TP = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $Btsblanc = null;
+    #[ORM\Column]
+    private ?bool $BTSBlanc = null;
 
     public function __construct()
     {
@@ -171,42 +171,6 @@ class Evaluation
         return null;
     }
 
-    public function getDS(): ?string
-    {
-        return $this->DS;
-    }
-
-    public function setDS(string $DS): static
-    {
-        $this->DS = $DS;
-
-        return $this;
-    }
-
-    public function getTP(): ?string
-    {
-        return $this->TP;
-    }
-
-    public function setTP(string $TP): static
-    {
-        $this->TP = $TP;
-
-        return $this;
-    }
-
-    public function getBtsblanc(): ?string
-    {
-        return $this->Btsblanc;
-    }
-
-    public function setBtsblanc(string $Btsblanc): static
-    {
-        $this->Btsblanc = $Btsblanc;
-
-        return $this;
-    }
-
     public function getAverage(): ?float
     {
         $somme = 0;
@@ -220,5 +184,41 @@ class Evaluation
         }
 
         return $nbPresents > 0 ? round($somme / $nbPresents, 2) : null;
+    }
+
+    public function isDS(): ?bool
+    {
+        return $this->DS;
+    }
+
+    public function setDS(bool $DS): static
+    {
+        $this->DS = $DS;
+
+        return $this;
+    }
+
+    public function isTP(): ?bool
+    {
+        return $this->TP;
+    }
+
+    public function setTP(bool $TP): static
+    {
+        $this->TP = $TP;
+
+        return $this;
+    }
+
+    public function isBTSBlanc(): ?bool
+    {
+        return $this->BTSBlanc;
+    }
+
+    public function setBTSBlanc(bool $BTSBlanc): static
+    {
+        $this->BTSBlanc = $BTSBlanc;
+
+        return $this;
     }
 }

@@ -13,6 +13,7 @@
                 <th>Label</th>
                 <th>Bareme</th>
                 <th>actions</th>
+                <th>Moyenne</th>
             </tr>
         </thead>
         <tbody>
@@ -22,6 +23,7 @@
                 <td>{{ evaluation.date ? evaluation.date|date('Y-m-d H:i:s') : '' }}</td>
                 <td>{{ evaluation.label }}</td>
                 <td>{{ evaluation.bareme }}</td>
+                <td>{{ evaluation.average is not null ? evaluation.average ~ ' / ' ~ evaluation.bareme : 'N/A' }}</td>
                 <td>
                     <a href="{{ path('app_evaluation_show', {'id': evaluation.id}) }}">show</a>
                     <a href="{{ path('app_evaluation_edit', {'id': evaluation.id}) }}">edit</a>
